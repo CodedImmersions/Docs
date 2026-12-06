@@ -1,4 +1,13 @@
 import DefaultTheme from 'vitepress/theme'
 import './custom.css'
 
-export default DefaultTheme
+import Steps from './components/Steps.vue'
+import Step from './components/Step.vue'
+
+export default {
+    extends: DefaultTheme,
+    enhanceApp({ app }) {
+        app.component('Steps', Steps)
+        app.component('Step', Step)
+    }
+}
