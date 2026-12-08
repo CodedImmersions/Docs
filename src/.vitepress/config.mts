@@ -1,4 +1,5 @@
 import {defineConfig} from 'vitepress'
+import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
 const projects = [
     {text: 'MirrorVR', link: '/mirrorvr/'},
@@ -9,6 +10,12 @@ const projects = [
 
 export default defineConfig({
     outDir: '../docs',
+
+    markdown: {
+        config(md) {
+            md.use(tabsMarkdownPlugin)
+        }
+    },
 
     title: 'Coded Immersions Docs',
     description: 'Documentation for Coded Immersions projects.',

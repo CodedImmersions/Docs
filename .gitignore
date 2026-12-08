@@ -2,3 +2,5 @@
 /.idea
 /src/.vitepress/cache
 /docs
+
+*.DS_Store
