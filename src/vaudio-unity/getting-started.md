@@ -18,7 +18,7 @@ Next, you'll want to download the VA for Unity plugin. It supports any Unity ver
 <VPButton size="medium" theme="brand" text="Download VA for Unity" href="https://github.com/CodedImmersions/VAudio-Unity/releases/latest" />
 
 </Step>
-<Step title="Importing, Part 1">
+<Step title="Importing, Part 1: Import">
 
 ::: tabs key:plugin_management_system
 == GUI
@@ -28,6 +28,10 @@ Once it does, you'll be greeted with a window called the Plugin Manager. This wi
 
 <!-- TODO: add Plugin Manager image -->
 
+> [!TIP]
+> If the window doesn't show up, open it via `Window > Vercidium Audio > Plugin Manager`. If that isn't a thing, you likely have a compiler error.
+In that case, please report it [here](https://github.com/CodedImmersions/VAudio-Unity/issues).
+
 == CLI
 
 Now, open the Unity CLI. Here we will import the Unity package you just downloaded.
@@ -36,19 +40,69 @@ Enter the command: `unity assets import <VA-for-Unity-x.x.x.unitypackage>`, but 
 :::
 
 </Step>
-<Step title="Importing, Part 2">
+<Step title="Importing, Part 2: Configuration">
 
 ::: tabs key:plugin_management_system
 == GUI
 
 Now that the window is showing, let's go step-by-step through this window.
+We start in the welcome tab, where the configuration happens.
 
-We start in the welcome tab
+<!-- TODO: add welcome tab image -->
+
+First, select the game dimensions type. 3D and 2D are the only options here.
+
+> [!IMPORTANT]
+> Only 3D is supported at this time. 2D support will come at a later date.
+
+---
+
+Next, choose your VA Scripting Backend. For Unity 2021.3-6000.7, the C SDK is your only option.
+But, if you're on 7000.0+, you can choose between the C and C# SDKs. For those versions, the C# SDK is _highly_ recommended.
+
+---
+
+After that, choose your active audio middleware. VA for Unity has support for the following middleware:
+- Unity (Default)
+- FMOD Studio (2.03-2.04)
+- Wwise (2024.1-2026.1)
+
+> [!IMPORTANT]
+> Only the Unity audio middleware backend is supported at this time.
+
+---
+
+Finally, if you selected the C SDK, you must select the platforms you're deploying to. Yes, this includes the Unity Editor.
+The supported platforms of the C SDK are:
+- Windows (x86, x64, ARM64)
+- macOS (Universal)
+- Linux (x64, ARM64)
+- Android (x86, x64, ARM64, ARM32) 
+
+> [!NOTE]
+> Emscripten is not supported, as Unity requires its own fork of Emscripten to be used while building the binary.
+> [Learn more](https://docs.unity.com/engine/6000.7/manual/platform-specific/webgl/develop/native-plugins-with-emscripten)
 
 == CLI
 
 Open the Unity CLI, and enter the following commands:
 `[TODO]`
+:::
+
+</Step>
+<Step title="Importing, Part 2: Binary Importing">
+
+Now that the configuration is done, we must now import the SDK binaries that power the whole system.
+
+::: tabs key:plugin_management_system
+== GUI
+
+Go to the Plugins Tab in the Plugin Manager window.
+
+== CLI
+
+TODO
+
 :::
 
 </Step>
