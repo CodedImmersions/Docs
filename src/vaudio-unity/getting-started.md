@@ -99,6 +99,13 @@ Now that the configuration is done, we must now import the SDK binaries that pow
 
 Go to the Plugins Tab in the Plugin Manager window.
 
+<!-- TODO: add plugins tab image -->
+
+Here, you'll import the VA SDK binaries.
+
+> [!IMPORTANT]
+> As of 1.0.0-beta.1 (2026/12/05), VA for Unity supports VA 1.11.0 to 1.11.3.
+
 == CLI
 
 TODO
