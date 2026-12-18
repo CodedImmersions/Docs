@@ -106,6 +106,8 @@ Here, you'll import the VA SDK binaries.
 > [!IMPORTANT]
 > As of 1.0.0-beta.1 (2026/12/05), VA for Unity supports VA 1.11.0 to 1.11.3.
 
+Take the VA SDK zip file you downloaded, and either drag and drop it into the box, or hit Browse in the drop box.
+
 == CLI
 
 TODO
